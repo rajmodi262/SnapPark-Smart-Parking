@@ -5,12 +5,10 @@ import java.sql.*;
  * Run with: mvn compile exec:java "-Dexec.mainClass=ResetSlots" -q
  */
 public class ResetSlots {
-    private static final String DB_URL = 
-        "jdbc:postgresql://ep-fancy-cloud-a1r5u3td-pooler.ap-southeast-1.aws.neon.tech/neondb"
-        + "?sslmode=require&connectTimeout=30&socketTimeout=30&tcpKeepAlive=true"
-        + "&user=neondb_owner&password=npg_F1rbPhBe5GmZ";
+    private static final String DB_URL = System.getenv("SNAPPARK_DB_URL");
 
     public static void main(String[] args) {
+        if (DB_URL == null) { System.err.println("Set SNAPPARK_DB_URL first."); return; }
         System.out.println("=== SnapPark DB Reset Tool ===");
         try (Connection conn = DriverManager.getConnection(DB_URL)) {
             System.out.println("Connected!");

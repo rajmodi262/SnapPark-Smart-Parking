@@ -14,16 +14,9 @@ import org.mindrot.jbcrypt.BCrypt;
 public class DatabaseManager {
     private static DatabaseManager instance;
 
-    // DB URL: reads from env var first, falls back to default for dev
-    private static final String DEFAULT_DB_URL = "jdbc:postgresql://ep-fancy-cloud-a1r5u3td-pooler.ap-southeast-1.aws.neon.tech/neondb"
-        + "?sslmode=require"
-        + "&connectTimeout=30"
-        + "&socketTimeout=60"
-        + "&tcpKeepAlive=true"
-        + "&user=neondb_owner"
-        + "&password=npg_F1rbPhBe5GmZ";
-    private static final String DB_URL = System.getenv("SNAPPARK_DB_URL") != null
-        ? System.getenv("SNAPPARK_DB_URL") : DEFAULT_DB_URL;
+    // The database address comes only from the environment, never from the code.
+    private static final String DB_URL = java.util.Objects.requireNonNull(
+        System.getenv("SNAPPARK_DB_URL"), "Set SNAPPARK_DB_URL first");
 
     // Connection pool
     private static final int POOL_SIZE = 5;
