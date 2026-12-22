@@ -31,6 +31,69 @@ set SNAPPARK_DB_URL=jdbc:postgresql://localhost:5432/snappark?user=YOU&password=
 START_SNAPPARK.bat
 ```
 
+## Data model
+
+The links are kept by the program through ID columns.
+
+```mermaid
+erDiagram
+  parking_slots ||--o{ parking_sessions : has
+  users ||--o{ parking_sessions : has
+  vehicles ||--o{ parking_sessions : has
+  parking_sessions ||--o{ transactions : has
+  parking_sessions ||--o{ fines : has
+  users ||--o{ audit_logs : has
+  users {
+    serial id
+    text name
+    text username
+    text role
+    integer active
+  }
+  vehicles {
+    serial id
+    text license_plate
+    text owner_name
+    text vehicle_type
+    text phone_number
+  }
+  parking_slots {
+    serial id
+    text slot_number
+    integer floor
+    text type
+    text status
+  }
+  parking_sessions {
+    serial id
+    integer vehicle_id
+    integer slot_id
+    integer user_id
+    text entry_time
+  }
+  transactions {
+    serial id
+    integer session_id
+    real amount
+    real discount
+    text payment_time
+  }
+  fines {
+    serial id
+    integer session_id
+    text fine_type
+    real amount
+    text assigned_slot
+  }
+  audit_logs {
+    serial id
+    integer user_id
+    text action
+    text details
+    text timestamp
+  }
+```
+
 ## Limits
 
 - Two drivers can win the same bay under load. Use the newer version.
