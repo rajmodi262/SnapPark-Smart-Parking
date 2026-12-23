@@ -2,11 +2,15 @@
 
 A driver reaches a parking kiosk, scans a QR code and controls the stay from a phone. No app to install.
 
-> **A newer version exists.** [snappark-spring](https://github.com/rajmodi262/snappark-spring) rebuilds the booking part in Spring Boot. It also fixes a bug found here: under load, two drivers could get the same bay.
+> **A newer version exists.** [snappark-spring](https://github.com/rajmodi262/snappark-spring) rebuilds the booking part in Spring Boot. It also fixes a bug found here: when an old hold has just run out, two drivers could get the same bay.
 
 ![SnapPark website on a laptop](docs/images/website.png)
 
 This was a college project by a team of four at MIT-WPU, 2025 to 2026. The kiosk is a JavaFX desktop app with its own small web server.
+
+![Phone pages: entry, place, PIN, bill, history](docs/images/phone.jpg)
+
+![Picking a place at the kiosk](docs/images/kiosk.jpg)
 
 ## How the price changes
 
@@ -96,7 +100,10 @@ erDiagram
 
 ## Limits
 
-- Two drivers can win the same bay under load. Use the newer version.
+- Two drivers can win the same bay when an old hold has just expired (5 of 100 test rounds with 32 threads). Normal bookings always had one winner.
+- An exit PIN never expires. Someone could pay in the first free seconds and leave hours later.
+- Anyone who types a number plate sees its phone number and PIN. Do not use this version with real people's data.
+- The page says 15 free minutes, the program gives 10 seconds. Fines are shown but never given.
 - The QR code carries a random session number. It is not signed.
 - Payment is only simulated.
 
